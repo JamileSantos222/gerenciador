@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-br" data-theme="cupcake" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro de Alimento</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="p-6">
+
+    <div class="navbar bg-base-200 shadow-sm mb-6">
+        <a class="btn btn-ghost text-xl">FoodManager</a>
+    </div>
+
+    <form th:action="@{/alimentos/salvar}" th:object="${foodItem}" method="post" class="max-w-xl mx-auto bg-base-200 p-6 rounded-lg shadow-md space-y-4">
+
+        <input type="hidden" th:field="*{id}" />
+
+        <div>
+            <label class="label">Nome do alimento</label>
+            <input class="input input-bordered w-full" type="text" th:field="*{name}" required />
+        </div>
+
+        <div>
+            <label class="label">Categoria</label>
+            <input class="input input-bordered w-full" type="text" th:field="*{category}" />
+        </div>
+
+        <div>
+            <label class="label">Quantidade</label>
+            <input class="input input-bordered w-full" type="number" th:field="*{quantity}" min="1" />
+        </div>
+
+        <div>
+            <label class="label">Local</label>
+            <select class="select select-bordered w-full" th:field="*{location}">
+                <option value="Geladeira">Geladeira</option>
+                <option value="Despensa">Despensa</option>
+                <option value="Freezer">Freezer</option>
+            </select>
+        </div>
+
+        <div>
+            <label class="label">Data de validade</label>
+            <input class="input input-bordered w-full" type="date" th:field="*{expirationDate}" />
+        </div>
+
+        <button class="btn btn-primary w-full" type="submit">Salvar</button>
+    </form>
+
+</body>
+</html>
